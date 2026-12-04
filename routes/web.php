@@ -1,15 +1,54 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
+// After login, send each user to the dashboard of their role.
 Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+    $user = Auth::user();
+
+    if ($user->isAdmin()) {
+        return redirect()->route('admin.dashboard');
+    }
+
+    if ($user->isDoctor()) {
+        return redirect()->route('doctor.dashboard');
+    }
+
+    return redirect()->route('patient.dashboard');
+})->middleware('auth')->name('dashboard');
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin', function () {
+        return view('role-dashboard', [
+            'title' => 'Admin Dashboard',
+            'message' => 'Manage doctors, specialties and appointments, and view statistics.',
+        ]);
+    })->name('admin.dashboard');
+});
+
+Route::middleware(['auth', 'role:doctor'])->group(function () {
+    Route::get('/doctor', function () {
+        return view('role-dashboard', [
+            'title' => 'Doctor Dashboard',
+            'message' => 'View your agenda and write consultation reports.',
+        ]);
+    })->name('doctor.dashboard');
+});
+
+Route::middleware(['auth', 'role:patient'])->group(function () {
+    Route::get('/patient', function () {
+        return view('role-dashboard', [
+            'title' => 'Patient Dashboard',
+            'message' => 'Book and manage your appointments.',
+        ]);
+    })->name('patient.dashboard');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
