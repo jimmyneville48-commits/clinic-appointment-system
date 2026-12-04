@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SpecialtyController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +31,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
             'message' => 'Manage doctors, specialties and appointments, and view statistics.',
         ]);
     })->name('admin.dashboard');
+
+    Route::resource('specialties', SpecialtyController::class)->except('show');
 });
 
 Route::middleware(['auth', 'role:doctor'])->group(function () {
