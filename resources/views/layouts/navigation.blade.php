@@ -25,6 +25,11 @@
                             {{ __('Doctors') }}
                         </x-nav-link>
                     @endif
+                    @if (Auth::user()->isDoctor())
+                        <x-nav-link :href="route('availabilities.index')" :active="request()->routeIs('availabilities.*')">
+                            {{ __('My availabilities') }}
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -88,6 +93,11 @@
             @if (Auth::user()->isAdmin())
                 <x-responsive-nav-link :href="route('doctors.index')" :active="request()->routeIs('doctors.*')">
                     {{ __('Doctors') }}
+                </x-responsive-nav-link>
+            @endif
+            @if (Auth::user()->isDoctor())
+                <x-responsive-nav-link :href="route('availabilities.index')" :active="request()->routeIs('availabilities.*')">
+                    {{ __('My availabilities') }}
                 </x-responsive-nav-link>
             @endif
         </div>

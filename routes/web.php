@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SpecialtyController;
@@ -44,6 +45,8 @@ Route::middleware(['auth', 'role:doctor'])->group(function () {
             'message' => 'View your agenda and write consultation reports.',
         ]);
     })->name('doctor.dashboard');
+
+    Route::resource('availabilities', AvailabilityController::class)->only(['index', 'store', 'destroy']);
 });
 
 Route::middleware(['auth', 'role:patient'])->group(function () {
