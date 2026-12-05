@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Doctor;
 use App\Models\Specialty;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -56,6 +57,11 @@ class SpecialtyController extends Controller
 
     public function destroy(Specialty $specialty): RedirectResponse
     {
+        if (Doctor::where('specialty_id', $specialty->id)->exists()) {
+            return redirect()->route('specialties.index')
+                ->with('error', 'This specialty cannot be deleted because doctors are linked to it.');
+        }
+
         $specialty->delete();
 
         return redirect()->route('specialties.index')->with('status', 'Specialty deleted.');
