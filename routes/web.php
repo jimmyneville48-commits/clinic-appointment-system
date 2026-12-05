@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SpecialtyController;
 use Illuminate\Support\Facades\Auth;
@@ -33,6 +34,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     })->name('admin.dashboard');
 
     Route::resource('specialties', SpecialtyController::class)->except('show');
+    Route::resource('doctors', DoctorController::class)->except('show');
 });
 
 Route::middleware(['auth', 'role:doctor'])->group(function () {
