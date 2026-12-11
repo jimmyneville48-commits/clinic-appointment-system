@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AvailabilityController;
+use App\Http\Controllers\DoctorAppointmentController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SpecialtyController;
@@ -48,6 +49,10 @@ Route::middleware(['auth', 'role:doctor'])->group(function () {
     })->name('doctor.dashboard');
 
     Route::resource('availabilities', AvailabilityController::class)->only(['index', 'store', 'destroy']);
+
+    Route::get('/doctor/appointments', [DoctorAppointmentController::class, 'index'])->name('doctor.appointments.index');
+    Route::patch('/doctor/appointments/{appointment}/confirm', [DoctorAppointmentController::class, 'confirm'])->name('doctor.appointments.confirm');
+    Route::patch('/doctor/appointments/{appointment}/refuse', [DoctorAppointmentController::class, 'refuse'])->name('doctor.appointments.refuse');
 });
 
 Route::middleware(['auth', 'role:patient'])->group(function () {
