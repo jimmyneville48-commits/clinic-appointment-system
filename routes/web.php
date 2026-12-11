@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\AdminAppointmentController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AvailabilityController;
+use App\Http\Controllers\ConsultationController;
 use App\Http\Controllers\DoctorAppointmentController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\ProfileController;
@@ -38,7 +40,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::resource('specialties', SpecialtyController::class)->except('show');
     Route::resource('doctors', DoctorController::class)->except('show');
-    Route::get('/admin/appointments', [\App\Http\Controllers\AdminAppointmentController::class, 'index'])->name('admin.appointments.index');
+    Route::get('/admin/appointments', [AdminAppointmentController::class, 'index'])->name('admin.appointments.index');
 });
 
 Route::middleware(['auth', 'role:doctor'])->group(function () {
@@ -54,6 +56,9 @@ Route::middleware(['auth', 'role:doctor'])->group(function () {
     Route::get('/doctor/appointments', [DoctorAppointmentController::class, 'index'])->name('doctor.appointments.index');
     Route::patch('/doctor/appointments/{appointment}/confirm', [DoctorAppointmentController::class, 'confirm'])->name('doctor.appointments.confirm');
     Route::patch('/doctor/appointments/{appointment}/refuse', [DoctorAppointmentController::class, 'refuse'])->name('doctor.appointments.refuse');
+
+    Route::get('/doctor/appointments/{appointment}/report', [ConsultationController::class, 'create'])->name('doctor.consultations.create');
+    Route::post('/doctor/appointments/{appointment}/report', [ConsultationController::class, 'store'])->name('doctor.consultations.store');
 });
 
 Route::middleware(['auth', 'role:patient'])->group(function () {
@@ -66,6 +71,8 @@ Route::middleware(['auth', 'role:patient'])->group(function () {
 
     Route::resource('appointments', AppointmentController::class)->only(['index', 'create', 'store']);
     Route::patch('/appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->name('appointments.cancel');
+
+    Route::get('/history', [ConsultationController::class, 'history'])->name('patient.history');
 });
 
 Route::middleware('auth')->group(function () {

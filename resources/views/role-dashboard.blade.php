@@ -12,6 +12,7 @@
     } else {
         $links[] = ['My appointments', 'appointments.index'];
         $links[] = ['Book an appointment', 'appointments.create'];
+        $links[] = ['My consultation history', 'patient.history'];
     }
 @endphp
 

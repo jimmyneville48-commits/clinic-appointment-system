@@ -50,6 +50,10 @@
                                         </form>
                                     @endif
 
+                                    @if ($appointment->status === 'confirmed')
+                                        <a href="{{ route('doctor.consultations.create', $appointment) }}" class="text-indigo-600 hover:underline">Write report</a>
+                                    @endif
+
                                     @if (in_array($appointment->status, ['pending', 'confirmed']))
                                         <form action="{{ route('doctor.appointments.refuse', $appointment) }}" method="POST" class="inline" onsubmit="return confirm('Refuse this appointment?');">
                                             @csrf
