@@ -38,6 +38,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::resource('specialties', SpecialtyController::class)->except('show');
     Route::resource('doctors', DoctorController::class)->except('show');
+    Route::get('/admin/appointments', [\App\Http\Controllers\AdminAppointmentController::class, 'index'])->name('admin.appointments.index');
 });
 
 Route::middleware(['auth', 'role:doctor'])->group(function () {
