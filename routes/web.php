@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\ProfileController;
@@ -56,6 +57,9 @@ Route::middleware(['auth', 'role:patient'])->group(function () {
             'message' => 'Book and manage your appointments.',
         ]);
     })->name('patient.dashboard');
+
+    Route::resource('appointments', AppointmentController::class)->only(['index', 'create', 'store']);
+    Route::patch('/appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->name('appointments.cancel');
 });
 
 Route::middleware('auth')->group(function () {
