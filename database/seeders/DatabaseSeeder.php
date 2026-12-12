@@ -2,6 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Availability;
+use App\Models\Doctor;
+use App\Models\Specialty;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -18,7 +21,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        User::updateOrCreate(
+        $doctorUser = User::updateOrCreate(
             ['email' => 'doctor@clinic.test'],
             [
                 'name' => 'Dr Test Doctor',
@@ -35,5 +38,24 @@ class DatabaseSeeder extends Seeder
                 'password' => 'password123',
             ]
         );
+
+        $cardiology = Specialty::firstOrCreate(['name' => 'Cardiology']);
+        Specialty::firstOrCreate(['name' => 'Pediatrics']);
+        Specialty::firstOrCreate(['name' => 'Dermatology']);
+
+        $doctor = Doctor::updateOrCreate(
+            ['user_id' => $doctorUser->id],
+            ['specialty_id' => $cardiology->id, 'consultation_duration' => 30]
+        );
+
+        // The demo doctor works from Monday to Friday, 08:00 to 12:00.
+        foreach ([1, 2, 3, 4, 5] as $day) {
+            Availability::firstOrCreate([
+                'doctor_id' => $doctor->id,
+                'day_of_week' => $day,
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+            ]);
+        }
     }
 }
